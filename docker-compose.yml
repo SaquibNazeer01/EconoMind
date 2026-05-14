@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  economind:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://economind_user:password@mysql:3306/economind_db
+      - SECRET_KEY=your-production-secret-key
+      - SERPAPI_KEY=${SERPAPI_KEY}
+      - RAPIDAPI_KEY=${RAPIDAPI_KEY}
+      - RAPIDAPI_HOST=${RAPIDAPI_HOST}
+      - RAPIDAPI_URL=${RAPIDAPI_URL}
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=economind_db
+      - MYSQL_USER=economind_user
+      - MYSQL_PASSWORD=password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

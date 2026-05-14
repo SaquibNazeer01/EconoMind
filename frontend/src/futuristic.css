@@ -1,0 +1,600 @@
+/* futuristic.css - Enhanced Premium Theme */
+
+:root {
+  --bg-gradient: radial-gradient(1400px 800px at 12% 8%, #1a212f 0%, #0d121c 42%, #080c14 100%);
+  --card-bg: linear-gradient(145deg, rgba(30,35,51,0.85), rgba(22,28,40,0.9));
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text: #e8edf5; /* slightly brighter for readability */
+  --muted: #9aaac0;
+  --primary: #8b5cf6;
+  --primary-2: #06b6d4;
+  --accent: #10b981;
+  --warn: #f59e0b;
+  --rose: #f43f5e;
+  --indigo: #6366f1;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-alt: rgba(255, 255, 255, 0.04);
+  --shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --blur: blur(18px);
+  --radius: 22px;
+  --glow: 0 0 24px rgba(139, 92, 246, 0.35);
+  --neon-cyan: #38bdf8;
+  --neon-purple: #8b5cf6;
+  --neon-green: #34d399;
+  --outline-strong: 0 0 0 2px rgba(139,92,246,0.4),0 0 0 4px rgba(56,189,248,0.25);
+  --grid-accent: rgba(56,189,248,0.08);
+  --focus-ring: 0 0 0 3px rgba(99,102,241,0.45);
+  --pulse-gradient: linear-gradient(100deg,#38bdf8,#8b5cf6,#34d399,#38bdf8);
+  --gradient-soft-edge: linear-gradient(180deg,rgba(139,92,246,0.22),rgba(6,182,212,0.18) 40%,rgba(6,182,212,0) 70%);
+}
+
+.future-theme {
+  color: var(--text);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.future-theme .dashboard-container {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+
+.future-theme .dashboard-header {
+  background: linear-gradient(135deg, 
+    rgba(139, 92, 246, 0.2), 
+    rgba(6, 182, 212, 0.15));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: var(--blur);
+  position: relative;
+  overflow: hidden;
+}
+
+.future-theme .dashboard-header h1 {
+  background: linear-gradient(135deg, #c4b5fd, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: var(--glow);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+}
+
+/* Futuristic hero animated layers */
+.future-theme .dashboard-header::before,
+.future-theme .dashboard-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.future-theme .dashboard-header::before {
+  background: linear-gradient(120deg,rgba(139,92,246,0.25),rgba(56,189,248,0.22),rgba(16,185,129,0.18));
+  animation: panFuture 26s linear infinite;
+  opacity: 0.55;
+}
+.future-theme .dashboard-header::after {
+  background: radial-gradient(circle at 8% 15%,rgba(139,92,246,0.35),transparent 60%),
+              radial-gradient(circle at 92% 70%,rgba(6,182,212,0.32),transparent 65%);
+  animation: pulseField 12s ease-in-out infinite;
+  opacity: 0.4;
+}
+
+@keyframes panFuture { 0% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-8%, -6%,0); } 100% { transform: translate3d(0,0,0); } }
+@keyframes pulseField { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.15); } }
+
+/* Hero icon styling */
+.future-theme .hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-right: 0.65rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--neon-cyan), var(--neon-purple));
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.15), 0 0 22px rgba(139,92,246,0.5), 0 0 36px rgba(56,189,248,0.35);
+  font-size: 1.9rem;
+  line-height: 1;
+  animation: heroPulse 7s ease-in-out infinite, heroRotate 30s linear infinite;
+  position: relative;
+  isolation: isolate;
+}
+.future-theme .hero-icon::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: conic-gradient(from 0deg at 50% 50%,rgba(139,92,246,0.2),rgba(56,189,248,0.2),rgba(16,185,129,0.2),rgba(139,92,246,0.2));
+  animation: spinAura 22s linear infinite;
+  opacity: 0.25;
+  border-radius: 50%;
+}
+@keyframes heroPulse { 0%,100% { transform: scale(1); box-shadow: 0 0 0 2px rgba(255,255,255,0.15), 0 0 22px rgba(139,92,246,0.5), 0 0 36px rgba(56,189,248,0.35); } 50% { transform: scale(1.08); box-shadow: 0 0 0 2px rgba(255,255,255,0.25), 0 0 30px rgba(139,92,246,0.65), 0 0 52px rgba(56,189,248,0.45); } }
+@keyframes heroRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .future-theme .dashboard-header::before,
+  .future-theme .dashboard-header::after,
+  .future-theme .hero-icon,
+  .future-theme .hero-icon::after { animation: none; }
+}
+
+.future-theme .dashboard-nav .nav-btn {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--muted);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.future-theme .dashboard-nav .nav-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: white;
+  box-shadow: var(--glow);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.future-theme .dashboard-nav .nav-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.future-theme .card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+}
+
+.future-theme .card::before {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+}
+
+.future-theme .card:hover {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.future-theme .card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 220ms cubic-bezier(.4,0,.2,1), box-shadow 320ms cubic-bezier(.4,0,.2,1), border-color 240ms;
+  will-change: transform, box-shadow;
+}
+.future-theme .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px; /* inner neon edge */
+  background: linear-gradient(120deg,rgba(139,92,246,0.5),rgba(6,182,212,0.45),rgba(16,185,129,0.35));
+  /* Fallback removing complex masking for wider browser support */
+  /* Previously used gradient edge masking; simplified for compatibility */
+  pointer-events: none;
+  opacity: 0.35;
+  transition: opacity 300ms ease;
+}
+.future-theme .card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(139,92,246,0.15), rgba(56,189,248,0.15), rgba(16,185,129,0.15), rgba(139,92,246,0.15));
+  animation: spinAura 16s linear infinite;
+  pointer-events: none;
+  opacity: 0.18;
+}
+.future-theme .card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.08), 0 0 0 4px rgba(56,189,248,0.22);
+  border-color: rgba(255,255,255,0.22);
+}
+.future-theme .card:hover::before { opacity: 0.65; }
+
+@keyframes spinAura {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Futuristic elevated summary cards */
+.future-theme .summary-card, .future-theme .deal-card, .future-theme .product-card, .future-theme .order-card.enhanced {
+  background: linear-gradient(160deg, rgba(26,33,47,0.85), rgba(18,24,36,0.9));
+  border: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.future-theme .summary-card::before, .future-theme .deal-card::before, .future-theme .product-card::before, .future-theme .order-card.enhanced::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 20%, rgba(139,92,246,0.25), transparent 60%), radial-gradient(circle at 85% 75%, rgba(6,182,212,0.22), transparent 65%);
+  pointer-events: none;
+  opacity: 0.55;
+}
+.future-theme .summary-card:hover, .future-theme .deal-card:hover, .future-theme .product-card:hover, .future-theme .order-card.enhanced:hover {
+  box-shadow: 0 28px 62px rgba(0,0,0,0.6), 0 0 0 1px rgba(139,92,246,0.25);
+  transform: translateY(-5px);
+}
+
+/* Navigation buttons: refined neon edge */
+.future-theme .dashboard-nav .nav-btn {
+  background: rgba(28,35,49,0.65);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+}
+.future-theme .dashboard-nav .nav-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg,rgba(139,92,246,0.4),rgba(6,182,212,0.35));
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.future-theme .dashboard-nav .nav-btn:hover::before { opacity: 0.3; }
+.future-theme .dashboard-nav .nav-btn.active {
+  background: linear-gradient(120deg,#1f2735,#223041,#1f2735);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 1px rgba(99,102,241,0.45), 0 0 0 4px rgba(56,189,248,0.18), 0 14px 40px rgba(0,0,0,0.6);
+}
+
+/* Headings: ensure readability while keeping shimmer */
+.future-theme .dashboard-header h1,
+.future-theme .card h3,
+.future-theme .card-title {
+  text-shadow: 0 2px 14px rgba(0,0,0,0.5), 0 0 18px rgba(139,92,246,0.4);
+}
+
+/* Improve form elements contrast */
+.future-theme input,
+.future-theme select,
+.future-theme textarea {
+  background: rgba(26,33,47,0.85);
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  color: var(--text);
+}
+.future-theme input:focus,
+.future-theme select:focus,
+.future-theme textarea:focus {
+  border-color: var(--neon-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(56,189,248,0.28);
+}
+
+/* Offer & badge clarity */
+.future-theme .best-flag,
+.future-theme .vendor-badge,
+.future-theme .amount-badge {
+  background: linear-gradient(100deg,#8b5cf6,#06b6d4,#10b981);
+  color: #f8fafc;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+/* Muted copy higher readability */
+.future-theme .muted-copy { color: var(--muted); }
+
+/* Grid subtle accent overlay */
+.future-theme .dashboard-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg,var(--grid-accent) 1px,transparent 1px),
+    linear-gradient(0deg,var(--grid-accent) 1px,transparent 1px);
+  background-size: 160px 160px;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+/* Accessibility: ensure links inside dark surfaces remain distinguishable */
+.future-theme a:not(.btn):not(.ghost-link) { color: var(--neon-cyan); }
+.future-theme a:not(.btn):not(.ghost-link):hover { color: #67e8f9; }
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .future-theme .card::after { animation: none; }
+  .future-theme .card,
+  .future-theme .summary-card,
+  .future-theme .deal-card,
+  .future-theme .product-card,
+  .future-theme .order-card.enhanced { transition: none; }
+}
+.future-theme .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.future-theme input,
+.future-theme select,
+.future-theme textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: var(--text);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+
+.future-theme input:focus,
+.future-theme select:focus,
+.future-theme textarea:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.future-theme .transaction-item,
+.future-theme .vendor-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.future-theme .empty-state,
+.future-theme .error-banner {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced orb animations */
+.future-theme .bg-orbs .orb {
+  filter: blur(80px);
+  opacity: 0.25;
+}
+
+.future-theme .bg-orbs .orb.orb-a {
+  background: radial-gradient(circle at 30% 30%, var(--primary), transparent 70%);
+}
+
+.future-theme .bg-orbs .orb.orb-b {
+  background: radial-gradient(circle at 70% 70%, var(--primary-2), transparent 70%);
+}
+
+.future-theme .bg-orbs .orb.orb-c {
+  background: radial-gradient(circle at 50% 50%, var(--accent), transparent 70%);
+}
+
+/* Neo Theme Enhancements */
+.neo-theme {
+  --bg-gradient: radial-gradient(1200px 600px at 10% 10%, #f8fafc 0%, #f1f5f9 45%, #e2e8f0 100%);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(255, 255, 255, 0.8);
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #7c3aed;
+  --primary-2: #06b6d4;
+  --accent: #10b981;
+  --surface: rgba(255, 255, 255, 0.6);
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.neo-theme .dashboard-header {
+  background: linear-gradient(135deg, 
+    rgba(124, 58, 237, 0.1), 
+    rgba(6, 182, 212, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.neo-theme .dashboard-header h1 {
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.neo-theme .card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+
+.neo-theme .card::before {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+}
+
+/* Smooth theme transitions */
+.dashboard-container {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card,
+.btn,
+.nav-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced focus states */
+.future-theme button:focus-visible,
+.future-theme input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.neo-theme button:focus-visible,
+.neo-theme input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   Modern Override (2025-11-16)
+   Simplify both themes to rely on App.css token system.
+   These rules intentionally override earlier gradient-heavy styles.
+------------------------------------------------------------- */
+.future-theme {
+  background: var(--color-bg);
+}
+.future-theme .dashboard-container { background: var(--color-bg); }
+.future-theme .dashboard-header { background: var(--color-surface); border:1px solid var(--color-border); box-shadow: var(--shadow-sm); }
+.future-theme .dashboard-header h1 { color: var(--color-heading); background:none; -webkit-background-clip: initial; text-shadow:none; }
+.future-theme .dashboard-nav .nav-btn { background: var(--color-surface-alt); border:1px solid var(--color-border); color: var(--color-text); }
+.future-theme .dashboard-nav .nav-btn.active { background: var(--color-surface); color: var(--color-heading); border-color: var(--color-tab-active-border); box-shadow: var(--shadow-sm); }
+.future-theme .dashboard-nav .nav-btn:hover:not(.active) { background: var(--color-bg-alt); color: var(--color-text); transform:none; }
+.future-theme .card { background: var(--color-surface); border:1px solid var(--color-border); box-shadow: var(--shadow-sm); -webkit-backdrop-filter:none; backdrop-filter:none; }
+.future-theme .card::before { display:none; }
+.future-theme .card:hover { box-shadow: var(--shadow-md); border-color: var(--color-border); }
+.future-theme .btn { background: var(--color-bg-alt); border:1px solid var(--color-border); color: var(--color-text); -webkit-backdrop-filter:none; backdrop-filter:none; }
+.future-theme .btn-primary { background: var(--color-primary); border-color: var(--color-primary); box-shadow: var(--shadow-xs); }
+.future-theme .btn:hover { transform:none; box-shadow: var(--shadow-sm); }
+.future-theme input,
+.future-theme select,
+.future-theme textarea { background: var(--color-surface); border:1px solid var(--color-border)!important; color: var(--color-text); -webkit-backdrop-filter:none; backdrop-filter:none; }
+.future-theme input:focus,
+.future-theme select:focus,
+.future-theme textarea:focus { border-color: var(--color-tab-active-border)!important; box-shadow:0 0 0 3px var(--color-focus-ring); }
+.future-theme .transaction-item,
+.future-theme .vendor-item { background: var(--color-surface-alt); border:1px solid var(--color-border); }
+.future-theme .empty-state,
+.future-theme .error-banner { background: var(--color-surface-alt); border:1px solid var(--color-border); }
+.future-theme .bg-orbs .orb { opacity:0.08; filter:blur(50px); }
+.future-theme .bg-orbs .orb.orb-a { background: radial-gradient(circle at 30% 30%, var(--color-primary), transparent 70%); }
+.future-theme .bg-orbs .orb.orb-b { background: radial-gradient(circle at 70% 70%, var(--color-accent), transparent 70%); }
+.future-theme .bg-orbs .orb.orb-c { background: radial-gradient(circle at 50% 50%, var(--color-success), transparent 70%); }
+
+.neo-theme { background: var(--color-bg); }
+.neo-theme .dashboard-container { background: var(--color-bg); }
+.neo-theme .dashboard-header { background: var(--color-surface); border:1px solid var(--color-border); box-shadow: var(--shadow-sm); }
+.neo-theme .dashboard-header h1 { color: var(--color-heading); background:none; }
+.neo-theme .card { background: var(--color-surface); border:1px solid var(--color-border); box-shadow: var(--shadow-sm); }
+.neo-theme .card::before { display:none; }
+.neo-theme .card:hover { box-shadow: var(--shadow-md); }
+.neo-theme .dashboard-nav .nav-btn { background: var(--color-surface-alt); border:1px solid var(--color-border); color: var(--color-text); }
+.neo-theme .dashboard-nav .nav-btn.active { background: var(--color-surface); border-color: var(--color-tab-active-border); color: var(--color-heading); }
+.neo-theme .dashboard-nav .nav-btn:hover:not(.active) { background: var(--color-bg-alt); }
+
+/* ============================================================
+   Futuristic Experience Enhancement (2025-11-16)
+   Goal: A "fantastic" but readable future theme.
+   Principles: High contrast text, subtle reactive neon glows,
+   lightweight motion, respects prefers-reduced-motion.
+   All enhancements are additive; tokens still control color.
+============================================================ */
+
+/* Keyframes */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes pulseOutline {
+  0%,100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.35), 0 0 0 2px rgba(99,102,241,0.25), 0 0 12px 4px rgba(56,189,248,0.15); }
+  50% { box-shadow: 0 0 0 2px rgba(56,189,248,0.5), 0 0 0 4px rgba(99,102,241,0.35), 0 0 20px 10px rgba(56,189,248,0.25); }
+}
+@keyframes slowOrbit {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(25px,-30px,0) scale(1.05); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes shimmerText {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Animated aura for cards */
+.future-theme .card.futuristic-aura,
+.future-theme .deal-card,
+.future-theme .search-offer-card,
+.future-theme .product-card,
+.future-theme .order-card.enhanced {
+  position: relative;
+  overflow: hidden;
+}
+.future-theme .card.futuristic-aura::after,
+.future-theme .deal-card::after,
+.future-theme .search-offer-card::after,
+.future-theme .product-card::after,
+.future-theme .order-card.enhanced::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(130deg,#38bdf8,#8b5cf6,#34d399,#38bdf8);
+  background-size: 300% 300%;
+  mix-blend-mode: overlay;
+  opacity: 0.08;
+  animation: gradientShift 12s linear infinite;
+}
+
+/* Elevated interactive hover */
+.future-theme .card:hover,
+.future-theme .deal-card:hover,
+.future-theme .search-offer-card:hover,
+.future-theme .product-card:hover,
+.future-theme .order-card.enhanced:hover {
+  box-shadow: 0 6px 28px rgba(0,0,0,0.55), 0 0 0 1px var(--color-border), 0 0 0 2px rgba(56,189,248,0.35);
+  transform: translateY(-4px);
+}
+
+/* Navigation tabs: subtle animated accent for active */
+.future-theme .dashboard-nav .nav-btn.active {
+  background: linear-gradient(110deg,#1c2531,#223041,#1c2531);
+  background-size: 180% 180%;
+  animation: gradientShift 10s ease-in-out infinite;
+  border-color: var(--color-tab-active-border);
+}
+
+/* Futuristic heading effect */
+.future-theme .dashboard-header h1 {
+  background: linear-gradient(90deg,#f1f5f9,#38bdf8,#8b5cf6,#38bdf8,#f1f5f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 250% 250%;
+  animation: shimmerText 18s linear infinite;
+  text-shadow: 0 2px 14px rgba(56,189,248,0.25);
+}
+
+/* Inputs & buttons: light neon focus */
+.future-theme .btn:focus-visible,
+.future-theme input:focus,
+.future-theme select:focus,
+.future-theme textarea:focus {
+  box-shadow: 0 0 0 3px var(--color-focus-ring), 0 0 0 6px rgba(139,92,246,0.25);
+}
+
+/* Orbs: slower, gentler motion */
+.future-theme .bg-orbs .orb { animation: slowOrbit 30s ease-in-out infinite; }
+.future-theme .bg-orbs .orb.orb-a { animation-delay: 0s; }
+.future-theme .bg-orbs .orb.orb-b { animation-delay: 5s; }
+.future-theme .bg-orbs .orb.orb-c { animation-delay: 10s; }
+
+/* Accent outlines for best offer flag & badges */
+.future-theme .best-flag,
+.future-theme .vendor-badge,
+.future-theme .amount-badge { animation: pulseOutline 6s ease-in-out infinite; }
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .future-theme .dashboard-header h1,
+  .future-theme .card.futuristic-aura::after,
+  .future-theme .deal-card::after,
+  .future-theme .search-offer-card::after,
+  .future-theme .product-card::after,
+  .future-theme .order-card.enhanced::after,
+  .future-theme .dashboard-nav .nav-btn.active,
+  .future-theme .bg-orbs .orb,
+  .future-theme .best-flag,
+  .future-theme .vendor-badge,
+  .future-theme .amount-badge { animation: none; }
+}
+
+/* Accessibility: ensure high contrast inside theme surfaces */
+.future-theme .card h3,
+.future-theme p,
+.future-theme span,
+.future-theme small,
+.future-theme label { color: var(--color-text); }
+.future-theme .muted-copy { color: var(--color-text-muted); }
+

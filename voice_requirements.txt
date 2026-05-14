@@ -1,0 +1,4 @@
+# Optional dependencies for voice_search feature (not required for core app)
+# Uncomment and install only if enabling real speech recognition.
+# speechrecognition==3.10.0
+# openai-whisper==20231106

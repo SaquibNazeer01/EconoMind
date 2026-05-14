@@ -1,0 +1,25 @@
+
+python-dotenv
+
+# Scraping / automation
+selenium
+webdriver-manager
+undetected-chromedriver
+
+# Data & ML
+numpy
+pandas
+scikit-learn
+joblib
+spacy
+lime
+shap
+requests
+fastapi
+uvicorn
+python-multipart
+SpeechRecognition
+
+# NOTE: After installing, run:
+#   python -m spacy download en_core_web_sm
+# to ensure the NLP model is available.

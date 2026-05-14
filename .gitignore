@@ -1,0 +1,15 @@
+.env
+.env.production
+*.pyc
+__pycache__/
+*.log
+/.venv/
+/.idea/
+/.pytest_cache/
+/.vscode/
+/dist/
+/build/
+*.egg-info/
+node_modules/
+app/chrome_profile/
+**/.venv/

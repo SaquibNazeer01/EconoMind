@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Voice Product Search Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; padding: 24px; }
+    button { padding: 10px 16px; margin: 6px; }
+    .log { white-space: pre-wrap; background: #f7f7f7; padding: 12px; border: 1px solid #ddd; }
+    .offers { margin-top: 16px; }
+    .offer { border: 1px solid #ddd; padding: 8px; margin: 6px 0; display: flex; gap: 10px; align-items: center; }
+    .offer img { width: 60px; height: 60px; object-fit: cover; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Voice Product Search (Isolated)</h1>
+  <p>This demo records your voice (WAV), transcribes on server (if ASR is installed), sends to SERP, and shows results. No changes to your main app are required.</p>
+  <div>
+    <button id="startBtn">Start Recording</button>
+    <button id="stopBtn" disabled>Stop</button>
+    <label>Language: <input id="lang" value="en" /></label>
+  </div>
+  <div class="log" id="log"></div>
+  <div class="offers" id="offers"></div>
+  <script>
+    const log = (msg) => { document.getElementById('log').textContent += `\n${msg}`; };
+    const setOffers = (data) => {
+      const box = document.getElementById('offers');
+      box.innerHTML = '';
+      (data.offers || []).forEach(o => {
+        const d = document.createElement('div');
+        d.className = 'offer';
+        const img = document.createElement('img');
+        img.src = o.image || o.thumbnail || '';
+        const a = document.createElement('a');
+        a.href = o.link || '#';
+        a.target = '_blank';
+        a.textContent = (o.title || o.name || 'Product');
+        const price = document.createElement('div');
+        price.textContent = `₹ ${o.price ?? ''}`;
+        d.appendChild(img);
+        d.appendChild(a);
+        d.appendChild(price);
+        box.appendChild(d);
+      });
+    };
+
+    // WAV encoder from PCM chunks
+    function encodeWAV(samples, sampleRate) {
+      function writeString(view, offset, string) {
+        for (let i = 0; i < string.length; i++) {
+          view.setUint8(offset + i, string.charCodeAt(i));
+        }
+      }
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+      writeString(view, 0, 'RIFF');
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeString(view, 8, 'WAVE');
+      writeString(view, 12, 'fmt ');
+      view.setUint32(16, 16, true); // PCM
+      view.setUint16(20, 1, true); // linear quantization
+      view.setUint16(22, 1, true); // channels
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true); // block align
+      view.setUint16(34, 16, true); // bits/sample
+      writeString(view, 36, 'data');
+      view.setUint32(40, samples.length * 2, true);
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++, offset += 2) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      return new Blob([view], { type: 'audio/wav' });
+    }
+
+    let mediaStream;
+    let audioCtx; let processor; let input;
+    let chunks = [];
+    let sampleRate = 16000; // Downsample to 16k for ASR
+
+    document.getElementById('startBtn').onclick = async () => {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate });
+        const source = audioCtx.createMediaStreamSource(mediaStream);
+        processor = audioCtx.createScriptProcessor(4096, 1, 1);
+        source.connect(processor);
+        processor.connect(audioCtx.destination);
+        processor.onaudioprocess = (e) => {
+          const inputData = e.inputBuffer.getChannelData(0);
+          chunks.push(new Float32Array(inputData));
+        };
+        document.getElementById('startBtn').disabled = true;
+        document.getElementById('stopBtn').disabled = false;
+        log('Recording...');
+      } catch (e) {
+        log('Mic error: ' + e.message);
+      }
+    };
+
+    document.getElementById('stopBtn').onclick = async () => {
+      try {
+        processor.disconnect();
+        if (audioCtx) audioCtx.close();
+        mediaStream.getTracks().forEach(t => t.stop());
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('stopBtn').disabled = true;
+
+        // Flatten chunks
+        let totalLength = chunks.reduce((acc, arr) => acc + arr.length, 0);
+        let merged = new Float32Array(totalLength);
+        let offset = 0;
+        for (const arr of chunks) { merged.set(arr, offset); offset += arr.length; }
+        chunks = [];
+        const wav = encodeWAV(merged, sampleRate);
+
+        const form = new FormData();
+        form.append('audio', new File([wav], 'voice.wav', { type: 'audio/wav' }));
+        form.append('language', document.getElementById('lang').value || 'en');
+
+        log('Uploading and searching...');
+        const res = await fetch('/voice/capture', { method: 'POST', body: form });
+        const data = await res.json();
+        log('Transcript: ' + (data.transcript || '(empty)'));
+        setOffers(data);
+      } catch (e) {
+        log('Stop/Upload error: ' + e.message);
+      }
+    };
+  </script>
+</body>
+</html>
